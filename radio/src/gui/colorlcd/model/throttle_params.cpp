@@ -83,9 +83,11 @@ static SetupLineDef setupLines[] = {
     // Idle-only throttle trim increment
     STR_DEF(STR_TRIMINC),
     [](Window* parent, coord_t x, coord_t y) {
-      static constexpr uint16_t customSteps[] = {1, 4, 8, 16, 32, 64, 128, 256};
+      // Display full-travel increments in ascending order. The model stores
+      // the inverse binary scale used by the idle trim calculation.
+      static constexpr uint16_t customSteps[] = {256, 128, 64, 32, 16, 8, 4, 1};
       static const char* const customStepValues[] = {
-          "1", "4", "8", "16", "32", "64", "128", "256"};
+          "1", "2", "4", "8", "16", "32", "64", "256"};
 
       auto normalizeCustomStep = []() {
         uint16_t currentStep = g_model.idleTrimCustomStep;
@@ -148,7 +150,8 @@ static SetupLineDef setupLines[] = {
             value = limit<int>(0, value, DIM(customSteps) - 1);
             g_model.idleTrimCustomStep = customSteps[value];
             SET_DIRTY();
-          });
+          },
+          "Full Trim Increments");
       if (!g_model.thrTrim ||
           g_model.idleTrimStepMode != IDLE_TRIM_STEP_CUSTOM)
         customStep->hide();
