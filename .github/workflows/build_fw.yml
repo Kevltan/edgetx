@@ -14,6 +14,7 @@ on:
       - 'widget-mode-bottom-right-popup'
       - 'options-widget-mode-popup-selection-focus/normal'
       - 'options-widget-mode-popup-selection-focus/normal-option-2'
+      - 'options-widget-mode-popup-selection-focus/normal-option-2-trim-steps-restart'
     tags:
       - v*
     paths: &trigger-paths
