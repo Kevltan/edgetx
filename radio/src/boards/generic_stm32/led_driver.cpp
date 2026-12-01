@@ -147,9 +147,32 @@ __weak void ledBlue()
 __weak void ledSetWarning(bool active)
 {
   static bool warningActive = false;
+#if defined(LED_RED_GPIO)
+  static bool previousRed = false;
+#endif
+#if defined(LED_GREEN_GPIO)
+  static bool previousGreen = false;
+#endif
+#if defined(LED_BLUE_GPIO)
+  static bool previousBlue = false;
+#endif
+
   if (active) {
+    if (!warningActive) {
+      // Save the exact LED state so it can be restored when the SF is released.
+      warningActive = true;
+#if defined(LED_RED_GPIO)
+      previousRed = gpio_read(LED_RED_GPIO);
+#endif
+#if defined(LED_GREEN_GPIO)
+      previousGreen = gpio_read(LED_GREEN_GPIO);
+#endif
+#if defined(LED_BLUE_GPIO)
+      previousBlue = gpio_read(LED_BLUE_GPIO);
+#endif
+    }
+
     // Keep the warning colour dominant over other LED indications.
-    warningActive = true;
     ledOff();
 #if defined(LED_RED_GPIO)
     GPIO_LED_GPIO_ON(LED_RED_GPIO);
@@ -159,10 +182,15 @@ __weak void ledSetWarning(bool active)
 #endif
   } else if (warningActive) {
     warningActive = false;
-#if defined(POWER_LED_BLUE)
-    ledGreen();
-#else
-    ledBlue();
+    ledOff();
+#if defined(LED_RED_GPIO)
+    if (previousRed) GPIO_LED_GPIO_ON(LED_RED_GPIO);
+#endif
+#if defined(LED_GREEN_GPIO)
+    if (previousGreen) GPIO_LED_GPIO_ON(LED_GREEN_GPIO);
+#endif
+#if defined(LED_BLUE_GPIO)
+    if (previousBlue) GPIO_LED_GPIO_ON(LED_BLUE_GPIO);
 #endif
   }
 }
