@@ -167,23 +167,15 @@ static void ledWarningPwmStart()
   TIM4->CCMR2 = 0;
   TIM4->PSC = (PERI1_FREQUENCY * TIMER_MULT_APB1) / 1000000 - 1;
   TIM4->ARR = POWER_LED_PWM_PERIOD_US - 1;
-  TIM4->CCR1 = POWER_LED_AMBER_RED_US;
   TIM4->CCR2 = POWER_LED_AMBER_GREEN_US;
-  TIM4->CCR3 = POWER_LED_AMBER_BLUE_US;
   TIM4->CNT = 0;
   TIM4->EGR = TIM_EGR_UG;
   TIM4->SR = 0;
 
-  uint32_t interruptMask = TIM_DIER_UIE;
-  if (POWER_LED_AMBER_RED_US > 0 &&
-      POWER_LED_AMBER_RED_US < POWER_LED_PWM_PERIOD_US)
-    interruptMask |= TIM_DIER_CC1IE;
-  if (POWER_LED_AMBER_GREEN_US > 0 &&
-      POWER_LED_AMBER_GREEN_US < POWER_LED_PWM_PERIOD_US)
-    interruptMask |= TIM_DIER_CC2IE;
-  if (POWER_LED_AMBER_BLUE_US > 0 &&
-      POWER_LED_AMBER_BLUE_US < POWER_LED_PWM_PERIOD_US)
-    interruptMask |= TIM_DIER_CC3IE;
+  const uint32_t interruptMask = TIM_DIER_UIE |
+      ((POWER_LED_AMBER_GREEN_US > 0 &&
+        POWER_LED_AMBER_GREEN_US < POWER_LED_PWM_PERIOD_US)
+           ? TIM_DIER_CC2IE : 0);
 
   TIM4->DIER = interruptMask;
   NVIC_ClearPendingIRQ(TIM4_IRQn);
@@ -208,25 +200,13 @@ extern "C" void TIM4_IRQHandler()
 
   if (status & TIM_SR_UIF) {
     TIM4->SR &= ~TIM_SR_UIF;
-    if (POWER_LED_AMBER_RED_US > 0)
-      GPIO_LED_GPIO_ON(LED_RED_GPIO);
     if (POWER_LED_AMBER_GREEN_US > 0)
       GPIO_LED_GPIO_ON(LED_GREEN_GPIO);
-    if (POWER_LED_AMBER_BLUE_US > 0)
-      GPIO_LED_GPIO_ON(LED_BLUE_GPIO);
   }
 
-  if (status & TIM_SR_CC1IF) {
-    TIM4->SR &= ~TIM_SR_CC1IF;
-    GPIO_LED_GPIO_OFF(LED_RED_GPIO);
-  }
   if (status & TIM_SR_CC2IF) {
     TIM4->SR &= ~TIM_SR_CC2IF;
     GPIO_LED_GPIO_OFF(LED_GREEN_GPIO);
-  }
-  if (status & TIM_SR_CC3IF) {
-    TIM4->SR &= ~TIM_SR_CC3IF;
-    GPIO_LED_GPIO_OFF(LED_BLUE_GPIO);
   }
 }
 #endif
@@ -260,6 +240,9 @@ __weak void ledSetWarning(bool active)
 #endif
       ledOff();
 #if defined(POWER_LED_AMBER_WARNING)
+#if defined(LED_RED_GPIO)
+      GPIO_LED_GPIO_ON(LED_RED_GPIO); // Red is steady; only green is PWM-controlled.
+#endif
       ledWarningPwmStart();
 #else
 #if defined(LED_RED_GPIO)
