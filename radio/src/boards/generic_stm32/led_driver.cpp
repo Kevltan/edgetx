@@ -147,10 +147,9 @@ __weak void ledBlue()
 __weak void ledSetWarning(bool active)
 {
   static bool warningActive = false;
-  if (active == warningActive) return;
-
-  warningActive = active;
   if (active) {
+    // Keep the warning colour dominant over other LED indications.
+    warningActive = true;
     ledOff();
 #if defined(LED_RED_GPIO)
     GPIO_LED_GPIO_ON(LED_RED_GPIO);
@@ -158,7 +157,8 @@ __weak void ledSetWarning(bool active)
 #if defined(LED_GREEN_GPIO)
     GPIO_LED_GPIO_ON(LED_GREEN_GPIO);
 #endif
-  } else {
+  } else if (warningActive) {
+    warningActive = false;
 #if defined(POWER_LED_BLUE)
     ledGreen();
 #else
