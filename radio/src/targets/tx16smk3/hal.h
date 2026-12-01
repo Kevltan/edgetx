@@ -479,6 +479,7 @@ USART6: INTMODULE_USART
 #define LED_RED_GPIO                      GPIO_PIN(GPIOI, 8)   // PI.08
 #define LED_GREEN_GPIO                    GPIO_PIN(GPIOI, 11)  // PI.11
 #define LED_BLUE_GPIO                     GPIO_PIN(GPIOI, 10)  // PI.10
+#define POWER_LED_AMBER_WARNING
 
 // Internal Module
 #define INTMODULE_PWR_GPIO              GPIO_PIN(GPIOB, 13) // PB.13

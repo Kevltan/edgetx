@@ -429,6 +429,10 @@ void evalFunctions(CustomFunctionData * functions, CustomFunctionsContext & func
             break;
           }
 
+          case FUNC_AMBER_LED:
+            newActiveFunctions |= (1u << FUNCTION_AMBER_LED);
+            break;
+
           case FUNC_SCREENSHOT:
             if (!(functionsContext.activeSwitches & switch_mask)) {
               mainRequestFlags |= (1u << REQUEST_SCREENSHOT);
@@ -627,6 +631,8 @@ const char* funcGetLabel(uint8_t func)
 #endif
   case FUNC_RGB_LED:
     return STR_SF_RGBLEDS;
+  case FUNC_AMBER_LED:
+    return "Amber LED";
 #if defined(VIDEO_SWITCH)
   case FUNC_LCD_TO_VIDEO:
     return STR_SF_LCD_TO_VIDEO;

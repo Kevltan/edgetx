@@ -142,6 +142,31 @@ __weak void ledBlue()
 #endif
 }
 
+// Temporarily override the normal power LED colour while the Amber LED
+// Special Function is active. Restore the board's original colour on release.
+__weak void ledSetWarning(bool active)
+{
+  static bool warningActive = false;
+  if (active == warningActive) return;
+
+  warningActive = active;
+  if (active) {
+    ledOff();
+#if defined(LED_RED_GPIO)
+    GPIO_LED_GPIO_ON(LED_RED_GPIO);
+#endif
+#if defined(LED_GREEN_GPIO)
+    GPIO_LED_GPIO_ON(LED_GREEN_GPIO);
+#endif
+  } else {
+#if defined(POWER_LED_BLUE)
+    ledGreen();
+#else
+    ledBlue();
+#endif
+  }
+}
+
 #if defined(FUNCTION_SWITCHES_RGB_LEDS)
 __weak uint32_t fsGetLedRGB(uint8_t index)
 {

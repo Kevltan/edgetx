@@ -66,6 +66,7 @@ Functions cfn_sorted[] = {
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
   /* RGB LED 灯 */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* Vario传感器 */ FUNC_VARIO,
 #elif defined(TRANSLATIONS_CZ)
 #if defined(COLORLCD)
@@ -98,6 +99,7 @@ Functions cfn_sorted[] = {
 #endif
   /* Reset */ FUNC_RESET,
   /* RGB světlo */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* Snímek LCD */ FUNC_SCREENSHOT,
 #if defined(DEBUG)
   /* Test */ FUNC_TEST,
@@ -132,6 +134,7 @@ Functions cfn_sorted[] = {
   /* Nulstil */ FUNC_RESET,
   /* Overskriv */ FUNC_OVERRIDE_CHANNEL,
   /* RGB lys */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* Ræs tilstand */ FUNC_RACING_MODE,
   /* SD Log */ FUNC_LOGS,
 #if defined(OLED_SCREEN)
@@ -182,6 +185,7 @@ Functions cfn_sorted[] = {
   /* RacingMode */ FUNC_RACING_MODE,
   /* RangeCheck */ FUNC_RANGECHECK,
   /* RGB LED */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* Rücksetz. */ FUNC_RESET,
   /* Screenshot */ FUNC_SCREENSHOT,
   /* SD-Aufz. */ FUNC_LOGS,
@@ -231,6 +235,7 @@ Functions cfn_sorted[] = {
   /* RacingMode */ FUNC_RACING_MODE,
   /* Reset */ FUNC_RESET,
   /* RGB leds */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* SD Logs */ FUNC_LOGS,
   /* Seguro */ FUNC_OVERRIDE_CHANNEL,
   /* Set Main Screen */ FUNC_SET_SCREEN,
@@ -270,6 +275,7 @@ Functions cfn_sorted[] = {
   /* RangeCheck */ FUNC_RANGECHECK,
   /* Reset */ FUNC_RESET,
   /* RGB leds */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* Safety */ FUNC_OVERRIDE_CHANNEL,
   /* Screenshot */ FUNC_SCREENSHOT,
   /* SD Logs */ FUNC_LOGS,
@@ -317,6 +323,7 @@ Functions cfn_sorted[] = {
   /* Rétroécl. */ FUNC_BACKLIGHT,
 #endif
   /* RGB leds */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* Script Lua */ FUNC_PLAY_SCRIPT,
 #if defined(DEBUG)
   /* Test */ FUNC_TEST,
@@ -362,6 +369,7 @@ Functions cfn_sorted[] = {
   /* מצב תחרות */ FUNC_RACING_MODE,
   /* נגן קובץ קול */ FUNC_PLAY_TRACK,
   /* נורות RGB */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* עוצמת קול */ FUNC_VOLUME,
   /* עקיפה */ FUNC_OVERRIDE_CHANNEL,
   /* צילום מסך */ FUNC_SCREENSHOT,
@@ -381,6 +389,7 @@ Functions cfn_sorted[] = {
   /* LCD su video */ FUNC_LCD_TO_VIDEO,
 #endif
   /* Leds RGB */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* Leggi Valore */ FUNC_PLAY_VALUE,
   /* Log scheda SD */ FUNC_LOGS,
 #if defined(OLED_SCREEN)
@@ -425,6 +434,7 @@ Functions cfn_sorted[] = {
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
   /* RGB LED */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* SDログ出力 */ FUNC_LOGS,
   /* オーディオアンプ OFF */ FUNC_DISABLE_AUDIO_AMP,
   /* サウンド再生 */ FUNC_PLAY_SOUND,
@@ -460,6 +470,7 @@ Functions cfn_sorted[] = {
 #endif
   /* Lua 스크립트 실행 */ FUNC_PLAY_SCRIPT,
   /* RGB LED */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* SD 로그 저장 */ FUNC_LOGS,
   /* 값 재생 */ FUNC_PLAY_VALUE,
   /* 거리체크 */ FUNC_RANGECHECK,
@@ -528,6 +539,7 @@ Functions cfn_sorted[] = {
   /* RangeCheck */ FUNC_RANGECHECK,
   /* Reset */ FUNC_RESET,
   /* RGB leds */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* Schermafdr */ FUNC_SCREENSHOT,
   /* SD Logs */ FUNC_LOGS,
   /* Set */ FUNC_SET_TIMER,
@@ -570,6 +582,7 @@ Functions cfn_sorted[] = {
   /* RangeCheck */ FUNC_RANGECHECK,
   /* Resetuj */ FUNC_RESET,
   /* RGB ledy */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* Set Main Screen */ FUNC_SET_SCREEN,
   /* SetFailsafe */ FUNC_SET_FAILSAFE,
   /* SkryptyLua */ FUNC_PLAY_SCRIPT,
@@ -600,6 +613,7 @@ Functions cfn_sorted[] = {
   /* LCD to Video */ FUNC_LCD_TO_VIDEO,
 #endif
   /* Leds RGB */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* Logs SD */ FUNC_LOGS,
 #if !defined(OLED_SCREEN)
   /* LuzFundo */ FUNC_BACKLIGHT,
@@ -634,6 +648,7 @@ Functions cfn_sorted[] = {
   /* Lua скрипт */ FUNC_PLAY_SCRIPT,
   /* Play Value */ FUNC_PLAY_VALUE,
   /* RGB подсветка */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* SD логи */ FUNC_LOGS,
   /* Авар управ */ FUNC_SET_FAILSAFE,
   /* Варио */ FUNC_VARIO,
@@ -694,6 +709,7 @@ Functions cfn_sorted[] = {
   /* Pausa musik */ FUNC_BACKGND_MUSIC_PAUSE,
   /* Range check */ FUNC_RANGECHECK,
   /* RGB ledljus */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* Skärmbild */ FUNC_SCREENSHOT,
   /* Spara trimmar */ FUNC_INSTANT_TRIM,
   /* Spela ljud */ FUNC_PLAY_SOUND,
@@ -718,6 +734,7 @@ Functions cfn_sorted[] = {
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
   /* RGB LED 燈 */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* Vario傳感器 */ FUNC_VARIO,
 #if defined(OLED_SCREEN)
   /* 亮度 */ FUNC_BACKLIGHT,
@@ -797,6 +814,7 @@ Functions cfn_sorted[] = {
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
   /* RGB leds */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* SD лог */ FUNC_LOGS,
 #else
   /* Adjust */ FUNC_ADJUST_GVAR,
@@ -830,6 +848,7 @@ Functions cfn_sorted[] = {
   /* RangeCheck */ FUNC_RANGECHECK,
   /* Reset */ FUNC_RESET,
   /* RGB leds */ FUNC_RGB_LED,
+  /* Amber LED warning */ FUNC_AMBER_LED,
   /* Screenshot */ FUNC_SCREENSHOT,
   /* SD Logs */ FUNC_LOGS,
   /* Set */ FUNC_SET_TIMER,

@@ -737,6 +737,7 @@ enum Functions {
   FUNC_SET_SCREEN,
   FUNC_DISABLE_AUDIO_AMP,
   FUNC_RGB_LED,
+  FUNC_AMBER_LED,
 #if defined(VIDEO_SWITCH) || defined(CFN_ONLY)
   FUNC_LCD_TO_VIDEO,
 #endif
