@@ -15,7 +15,6 @@ on:
       - 'options-widget-mode-popup-selection-focus/normal'
       - 'options-widget-mode-popup-selection-focus/normal-option-2'
       - 'options-widget-mode-popup-selection-focus/normal-option-2-trim-steps-restart'
-      - 'power-button-led-colour'
     tags:
       - v*
     paths: &trigger-paths

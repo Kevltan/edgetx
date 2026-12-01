@@ -647,6 +647,9 @@ endif()
 add_executable(firmware ${SRC})
 link_libraries(firmware -lstdc++)
 add_dependencies(firmware ${RADIO_DEPENDENCIES})
+# Regenerate YAML enum tables when firmware is built so new Special Functions
+# are available to model YAML import/export.
+add_dependencies(firmware yaml_data)
 set_target_properties(firmware PROPERTIES EXCLUDE_FROM_ALL TRUE)
 
 if(ARCH STREQUAL ARM)
