@@ -22,11 +22,11 @@
 #include "hal/gpio.h"
 #include "hal/rgbleds.h"
 #include "stm32_gpio.h"
+#include "boards/generic_stm32/rgb_leds.h"
+#include "board.h"
 #if defined(POWER_LED_AMBER_WARNING)
 #include "stm32_timer.h"
 #endif
-#include "boards/generic_stm32/rgb_leds.h"
-#include "board.h"
 
 #define __weak __attribute__((weak))
 
