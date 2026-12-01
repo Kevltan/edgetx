@@ -153,7 +153,7 @@ __weak void ledBlue()
 namespace {
 constexpr uint16_t POWER_LED_PWM_PERIOD_US = 1000;
 constexpr uint16_t POWER_LED_AMBER_RED_US = POWER_LED_PWM_PERIOD_US;
-constexpr uint16_t POWER_LED_AMBER_GREEN_US = 400; // Initial amber calibration
+constexpr uint16_t POWER_LED_AMBER_GREEN_US = 200; // Reduced green for a warmer amber
 constexpr uint16_t POWER_LED_AMBER_BLUE_US = 0;
 
 static void ledWarningPwmStart()
