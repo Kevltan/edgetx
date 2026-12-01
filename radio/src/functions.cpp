@@ -632,7 +632,7 @@ const char* funcGetLabel(uint8_t func)
   case FUNC_RGB_LED:
     return STR_SF_RGBLEDS;
   case FUNC_AMBER_LED:
-    return "Amber LED";
+    return "Orange LED";
 #if defined(VIDEO_SWITCH)
   case FUNC_LCD_TO_VIDEO:
     return STR_SF_LCD_TO_VIDEO;
