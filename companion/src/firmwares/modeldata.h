@@ -148,6 +148,7 @@ class ModelData {
     int       customThrottleWarningPosition;
     unsigned int idleTrimStepMode;
     unsigned int idleTrimCustomStep;
+    unsigned int widgetModeAtStartup;  // Widget focus mode at startup (TX15/TX16S MK3)
     unsigned int jitterFilter;       // Added in EdgeTx 2.7 (#870)
 
     unsigned int beepANACenter;      // 1<<0->A1.. 1<<6->A7
