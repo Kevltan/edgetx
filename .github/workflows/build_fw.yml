@@ -42,6 +42,7 @@ jobs:
       matrix:
         target:
           - tx15
+          - tx16s
           - tx16smk3
     container:
       image: ghcr.io/edgetx/edgetx-dev:2.12
@@ -73,6 +74,7 @@ jobs:
       matrix:
         target:
           - tx15
+          - tx16s
           - tx16smk3
     container:
       image: ghcr.io/edgetx/edgetx-dev:2.12
