@@ -1,8 +1,6 @@
 ---
 name: Build and deploy nightly release
 on:
-  schedule:
-    - cron: '0 2 * * *' # run at 2 AM UTC
   workflow_dispatch:
 
 concurrency:
@@ -24,7 +22,7 @@ jobs:
           - zorro;pocket;mt12;commando8
           - tprov2;tpros;bumblebee
           - t20;t20v2;t14
-          - tx12mk2;boxer;gx12;gx10
+          - tx12mk2;boxer;gx12
           - tx16s
           - tx16smk3
           - f16

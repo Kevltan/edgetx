@@ -649,6 +649,12 @@ bool isAssignableFunctionAvailable(int function, bool modelFunctions)
     case FUNC_RGB_LED:
       return false;
 #endif
+    case FUNC_AMBER_LED:
+#if defined(POWER_LED_AMBER_WARNING)
+      return true;
+#else
+      return false;
+#endif
 #if !defined(DEBUG)
     case FUNC_TEST:
       return false;

@@ -437,6 +437,7 @@ enum FunctionsActive {
   FUNCTION_RACING_MODE,
   FUNCTION_DISABLE_TOUCH,
   FUNCTION_DISABLE_AUDIO_AMP,
+  FUNCTION_AMBER_LED,
 };
 
 #define VARIO_FREQUENCY_ZERO   700/*Hz*/
@@ -451,6 +452,9 @@ inline bool isFunctionActive(uint8_t func)
   return globalFunctionsContext.isFunctionActive(func) || modelFunctionsContext.isFunctionActive(func);
 }
 void evalFunctions(CustomFunctionData * functions, CustomFunctionsContext & functionsContext);
+#if defined(AUDIO)
+void evalGlobalVolume();
+#endif
 inline void customFunctionsReset()
 {
   globalFunctionsContext.reset();

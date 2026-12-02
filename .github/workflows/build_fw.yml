@@ -5,6 +5,15 @@ on:
     branches:
       - 'main'
       - '[0-9]+.[0-9]+'
+      - 'power-button-led-colour'
+      - 'startup-volume-fix'
+      - 'throttle-trim-idle-only-custom-trim-steps'
+      - 'widget-focus-at-startup-switch-below-model-image'
+      - 'widget-focus-option-at-startup'
+      - 'widget-mode-popup-selection-focus/normal-long-press-enter-code-update'
+      - 'widget-mode-popup-selection-focus/normal-options-button'
+      - 'widget-mode-popup-selection-focus/normal-trim-steps-update'
+      - 'widget-mode-with-popup-selection-focus/normal-below-model-image'
     tags:
       - v*
     paths: &trigger-paths

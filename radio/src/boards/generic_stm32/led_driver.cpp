@@ -24,6 +24,9 @@
 #include "stm32_gpio.h"
 #include "boards/generic_stm32/rgb_leds.h"
 #include "board.h"
+#if defined(POWER_LED_AMBER_WARNING)
+#include "stm32_timer.h"
+#endif
 
 #define __weak __attribute__((weak))
 
@@ -140,6 +143,132 @@ __weak void ledBlue()
 #if defined(LED_BLUE_GPIO)
   GPIO_LED_GPIO_ON(LED_BLUE_GPIO);
 #endif
+}
+
+// The power-button RGB LED uses GPIO-only pins (PI8, PI11 and PI10), so
+// it cannot use the timer's hardware PWM outputs. TIM4 is unused on the
+// TX15/TX16S MK3 and provides a 1 kHz software-PWM timebase using compare
+// interrupts. This avoids adding work to the system 1 ms interrupt.
+#if defined(POWER_LED_AMBER_WARNING)
+namespace {
+constexpr uint16_t POWER_LED_PWM_PERIOD_US = 1000;
+constexpr uint16_t POWER_LED_AMBER_RED_US = POWER_LED_PWM_PERIOD_US;
+constexpr uint16_t POWER_LED_AMBER_GREEN_US = 200; // Reduced green for a warmer amber
+constexpr uint16_t POWER_LED_AMBER_BLUE_US = 0;
+
+static void ledWarningPwmStart()
+{
+  stm32_timer_enable_clock(TIM4);
+
+  TIM4->CR1 = 0;
+  TIM4->DIER = 0;
+  TIM4->CCER = 0;
+  TIM4->CCMR1 = 0;
+  TIM4->CCMR2 = 0;
+  TIM4->PSC = (PERI1_FREQUENCY * TIMER_MULT_APB1) / 1000000 - 1;
+  TIM4->ARR = POWER_LED_PWM_PERIOD_US - 1;
+  TIM4->CCR2 = POWER_LED_AMBER_GREEN_US;
+  TIM4->CNT = 0;
+  TIM4->EGR = TIM_EGR_UG;
+  TIM4->SR = 0;
+
+  const uint32_t interruptMask = TIM_DIER_UIE |
+      ((POWER_LED_AMBER_GREEN_US > 0 &&
+        POWER_LED_AMBER_GREEN_US < POWER_LED_PWM_PERIOD_US)
+           ? TIM_DIER_CC2IE : 0);
+
+  TIM4->DIER = interruptMask;
+  NVIC_ClearPendingIRQ(TIM4_IRQn);
+  NVIC_SetPriority(TIM4_IRQn, 7);
+  NVIC_EnableIRQ(TIM4_IRQn);
+  TIM4->CR1 = TIM_CR1_CEN | TIM_CR1_URS;
+}
+
+static void ledWarningPwmStop()
+{
+  TIM4->CR1 = 0;
+  TIM4->DIER = 0;
+  NVIC_DisableIRQ(TIM4_IRQn);
+  NVIC_ClearPendingIRQ(TIM4_IRQn);
+  stm32_timer_disable_clock(TIM4);
+}
+} // namespace
+
+extern "C" void TIM4_IRQHandler()
+{
+  const uint32_t status = TIM4->SR;
+
+  if (status & TIM_SR_UIF) {
+    TIM4->SR &= ~TIM_SR_UIF;
+    if (POWER_LED_AMBER_GREEN_US > 0)
+      GPIO_LED_GPIO_ON(LED_GREEN_GPIO);
+  }
+
+  if (status & TIM_SR_CC2IF) {
+    TIM4->SR &= ~TIM_SR_CC2IF;
+    GPIO_LED_GPIO_OFF(LED_GREEN_GPIO);
+  }
+}
+#endif
+
+// Temporarily override the normal power LED colour while the Amber LED
+// Special Function is active. Restore the board's original colour on release.
+__weak void ledSetWarning(bool active)
+{
+  static bool warningActive = false;
+#if defined(LED_RED_GPIO)
+  static bool previousRed = false;
+#endif
+#if defined(LED_GREEN_GPIO)
+  static bool previousGreen = false;
+#endif
+#if defined(LED_BLUE_GPIO)
+  static bool previousBlue = false;
+#endif
+
+  if (active) {
+    if (!warningActive) {
+      warningActive = true;
+#if defined(LED_RED_GPIO)
+      previousRed = gpio_read(LED_RED_GPIO);
+#endif
+#if defined(LED_GREEN_GPIO)
+      previousGreen = gpio_read(LED_GREEN_GPIO);
+#endif
+#if defined(LED_BLUE_GPIO)
+      previousBlue = gpio_read(LED_BLUE_GPIO);
+#endif
+      ledOff();
+#if defined(POWER_LED_AMBER_WARNING)
+#if defined(LED_RED_GPIO)
+      GPIO_LED_GPIO_ON(LED_RED_GPIO); // Red is steady; only green is PWM-controlled.
+#endif
+      ledWarningPwmStart();
+#else
+#if defined(LED_RED_GPIO)
+      GPIO_LED_GPIO_ON(LED_RED_GPIO);
+#endif
+#if defined(LED_GREEN_GPIO)
+      GPIO_LED_GPIO_ON(LED_GREEN_GPIO);
+#endif
+#endif
+    }
+  } else if (warningActive) {
+    warningActive = false;
+#if defined(POWER_LED_AMBER_WARNING)
+    ledWarningPwmStop();
+#endif
+    ledOff();
+#if defined(LED_RED_GPIO)
+    if (previousRed) GPIO_LED_GPIO_ON(LED_RED_GPIO);
+#endif
+#if defined(LED_GREEN_GPIO)
+    if (previousGreen) GPIO_LED_GPIO_ON(LED_GREEN_GPIO);
+#endif
+#if defined(LED_BLUE_GPIO)
+    if (previousBlue) GPIO_LED_GPIO_ON(LED_BLUE_GPIO);
+#endif
+  }
 }
 
 #if defined(FUNCTION_SWITCHES_RGB_LEDS)

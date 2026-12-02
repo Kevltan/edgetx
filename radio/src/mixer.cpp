@@ -1243,6 +1243,9 @@ void evalMixes(uint8_t tick10ms)
     } else {
       modelFunctionsContext.reset();
     }
+#if defined(POWER_LED_AMBER_WARNING) && !defined(SIMU)
+    ledSetWarning(isFunctionActive(FUNCTION_AMBER_LED));
+#endif
 #if defined(OVERRIDE_CHANNEL_FUNCTION)
     if (!radioGFEnabled() && !modelSFEnabled()) {
       for (uint8_t i = 0; i < MAX_OUTPUT_CHANNELS; i++) {

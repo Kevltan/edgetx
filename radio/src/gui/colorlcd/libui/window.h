@@ -282,9 +282,28 @@ class SetupButtonGroup : public Window
   typedef std::list<PageButtonDef> PageDefs;
 
   SetupButtonGroup(Window* parent, const rect_t& rect, const char* title, int cols,
-                   PaddingSize padding, PageDefs pages, coord_t btnHeight = EdgeTxStyles::UI_ELEMENT_HEIGHT);
+                   PaddingSize padding, PageDefs pages, coord_t btnHeight = EdgeTxStyles::UI_ELEMENT_HEIGHT,
+                   bool compactDisabled = false);
 
  protected:
+  void checkEvents() override;
+  void updateLayout();
+
+ private:
+  struct ButtonLayout {
+    Window* button;
+    std::function<bool()> enabled;
+    bool visible = false;
+  };
+
+  std::list<ButtonLayout> buttonLayout;
+  int columns = 0;
+  coord_t buttonWidth = 0;
+  coord_t buttonHeight = 0;
+  coord_t buttonYOffset = 0;
+  bool compactDisabled = false;
+  bool hasTitle = false;
+  bool layoutInitialized = false;
 };
 
 struct SetupLineDef {

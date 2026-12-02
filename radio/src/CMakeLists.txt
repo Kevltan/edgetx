@@ -649,6 +649,9 @@ endif()
 add_executable(firmware ${SRC})
 link_libraries(firmware -lstdc++)
 add_dependencies(firmware ${RADIO_DEPENDENCIES})
+# Regenerate YAML enum tables when firmware is built so new Special Functions
+# are available to model YAML import/export.
+add_dependencies(firmware yaml_data)
 set_target_properties(firmware PROPERTIES EXCLUDE_FROM_ALL TRUE)
 
 if(ARCH STREQUAL ARM)
@@ -740,11 +743,7 @@ else()
 endif()
 
 if(FIRMWARE_FORMAT_UF2)
-  if(VERSION_TAG)
-    set(UF2_VERSION_STRING "edgetx-${VERSION_TAG} (${GIT_STR})")
-  else()
-    set(UF2_VERSION_STRING "edgetx-${VERSION_PREFIX}${VERSION}${VERSION_SUFFIX} (${GIT_STR})")
-  endif()
+  set(UF2_VERSION_STRING "edgetx-${FLAVOUR}-2.12.6 KLT \"${CODENAME}\" (${GIT_STR})")
   
   add_custom_command(
     TARGET firmware POST_BUILD
