@@ -1070,6 +1070,7 @@ Node convert<ModelData>::encode(const ModelData& rhs)
   if (IS_RADIOMASTER_TX15(board) || IS_RADIOMASTER_TX16SMK3(board)) {
     node["idleTrimStepMode"] = rhs.idleTrimStepMode;
     node["idleTrimCustomStep"] = rhs.idleTrimCustomStep;
+    node["widgetModeAtStartup"] = rhs.widgetModeAtStartup;
   }
   YamlBeepANACenter beepCenter(rhs.beepANACenter);
   node["beepANACenter"] = beepCenter.value;
@@ -1395,6 +1396,8 @@ bool convert<ModelData>::decode(const Node& node, ModelData& rhs)
       node["idleTrimStepMode"] >> rhs.idleTrimStepMode;
     if (node["idleTrimCustomStep"])
       node["idleTrimCustomStep"] >> rhs.idleTrimCustomStep;
+    if (node["widgetModeAtStartup"])
+      node["widgetModeAtStartup"] >> rhs.widgetModeAtStartup;
   }
   YamlBeepANACenter beepCenter;
   node["beepANACenter"] >> beepCenter.value;
