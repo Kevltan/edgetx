@@ -133,6 +133,20 @@ ModelOptionsPanel::ModelOptionsPanel(QWidget * parent, ModelData & model, Genera
   params->append(teleDisable);
   addParams();
 
+  if (IS_RADIOMASTER_TX15(board) || IS_RADIOMASTER_TX16SMK3(board)) {
+    addSection(tr("Startup Options"));
+    addLabel(tr("Widget Mode at Startup"));
+    AbstractStaticItemModel *widgetStartupModel = new AbstractStaticItemModel();
+    widgetStartupModel->appendToItemList(tr("Normal"), 0);
+    widgetStartupModel->appendToItemList(tr("Focus"), 1);
+    widgetStartupModel->loadItemList();
+    AutoComboBox *widgetStartup = new AutoComboBox(this);
+    widgetStartup->setModel(widgetStartupModel);
+    widgetStartup->setField(model.widgetModeAtStartup, this);
+    params->append(widgetStartup);
+    addParams();
+  }
+
   addVSpring(panelgrid, 0, panelgrid->rowCount());
   addHSpring(panelgrid, panelgrid->columnCount(), 0);
   disableMouseScrolling();
