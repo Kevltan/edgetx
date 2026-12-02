@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - tx15-tx16smk3-clean-2.12.6
+      - widget-focus-option-at-startup
     paths:
       - '.github/workflows/build-startup-widget.yml'
       - 'radio/**'
