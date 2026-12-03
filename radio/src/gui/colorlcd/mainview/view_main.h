@@ -72,6 +72,7 @@ class ViewMain : public NavWindow
   bool hasTopbar(unsigned view);
   bool isAppMode();
   bool isAppMode(unsigned view);
+  bool hasAppModeScreen();
 
   void refreshWidgetSelectTimer();
 
