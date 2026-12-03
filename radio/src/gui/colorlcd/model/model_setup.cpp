@@ -385,7 +385,7 @@ static SetupLineDef widgetOptionsSetupLines[] = {
     [](Window* parent, coord_t x, coord_t y) {
       auto label = new StaticText(
           parent, {x, y, LCD_W - x - PAD_MEDIUM, 0},
-          "Focus mode only works with an App Mode screen configured.",
+          "Focus only works in App Mode.",
           COLOR_THEME_SECONDARY1_INDEX);
       parent->setHeight(label->height() + PAD_SMALL);
     }
