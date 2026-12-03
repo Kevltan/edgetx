@@ -423,7 +423,7 @@ void guiMain(event_t evt)
       widgetSelectPending = g_model.widgetModeAtStartup;
     }
 
-    if (widgetSelectPending && !isEvent()) {
+    if (widgetSelectPending && viewMain->isAppMode() && !isEvent()) {
       pushEvent(EVT_KEY_LONG(KEY_ENTER));
       widgetSelectPending = false;
     }
