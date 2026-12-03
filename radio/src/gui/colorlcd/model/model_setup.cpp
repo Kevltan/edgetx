@@ -369,6 +369,7 @@ static SetupLineDef widgetOptionsSetupLines[] = {
           btn->setText("Normal");
           btn->check(false);
         }, [=]() { return !g_model.widgetModeAtStartup; });
+        // Widget Focus is only available when an App Mode screen is configured.
         const bool appModeAvailable = ViewMain::instance()->hasAppModeScreen();
         menu->addLine("Focus", [=]() {
           g_model.widgetModeAtStartup = 1;
