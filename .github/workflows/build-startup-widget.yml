@@ -1,4 +1,4 @@
-name: Build TX15 and TX16S MK3 startup widget firmware
+name: Build TX15, TX16S and TX16S MK3 startup widget firmware
 
 on:
   push:
@@ -22,6 +22,7 @@ jobs:
       matrix:
         target:
           - tx15
+          - tx16s
           - tx16smk3
     container:
       image: ghcr.io/edgetx/edgetx-dev:2.12
