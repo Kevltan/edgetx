@@ -21,6 +21,7 @@
 
 #include "model_setup.h"
 
+#include "view_main.h"
 #include "button.h"
 #include "button_matrix.h"
 #include "filechoice.h"
@@ -368,12 +369,13 @@ static SetupLineDef widgetOptionsSetupLines[] = {
           btn->setText("Normal");
           btn->check(false);
         }, [=]() { return !g_model.widgetModeAtStartup; });
+        const bool appModeAvailable = ViewMain::instance()->hasAppModeScreen();
         menu->addLine("Focus", [=]() {
           g_model.widgetModeAtStartup = 1;
           SET_DIRTY();
           btn->setText("Focus");
           btn->check(true);
-        }, [=]() { return g_model.widgetModeAtStartup; });
+        }, [=]() { return g_model.widgetModeAtStartup; }, appModeAvailable);
         // Put the menu cursor on the currently selected option.
         menu->select(g_model.widgetModeAtStartup ? 1 : 0);
         return 0;
