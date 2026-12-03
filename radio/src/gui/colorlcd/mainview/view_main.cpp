@@ -367,6 +367,15 @@ bool ViewMain::isAppMode(unsigned view)
   return false;
 }
 
+bool ViewMain::hasAppModeScreen()
+{
+  for (unsigned view = 0; view < MAX_CUSTOM_SCREENS; ++view) {
+    if (isAppMode(view))
+      return true;
+  }
+  return false;
+}
+
 bool ViewMain::hasTopbar()
 {
   return hasTopbar(getCurrentMainView());
