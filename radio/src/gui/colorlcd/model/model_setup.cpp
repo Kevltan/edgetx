@@ -362,7 +362,7 @@ static SetupLineDef widgetOptionsSetupLines[] = {
       });
       btn->setPressHandler([=]() {
         Menu* menu = new Menu();
-        menu->setTitle(STR_WIDGET_MODE_AT_STARTUP);
+        menu->setTitle("Widget Startup Mode");
         menu->addLine("Normal", [=]() {
           g_model.widgetModeAtStartup = 0;
           SET_DIRTY();
