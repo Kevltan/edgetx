@@ -387,7 +387,7 @@ static SetupLineDef widgetOptionsSetupLines[] = {
           parent, {x, y, LCD_W - x - PAD_MEDIUM, 0},
           "Focus only works in App Mode.",
           COLOR_THEME_SECONDARY1_INDEX);
-      parent->setHeight(label->height() + PAD_SMALL);
+      parent->setHeight(y + label->height() + PAD_SMALL);
     }
   },
 };
