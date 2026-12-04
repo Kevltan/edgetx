@@ -370,7 +370,7 @@ bool ViewMain::isAppMode(unsigned view)
 
 bool ViewMain::hasAppModeScreen()
 {
-  for (unsigned view = 0; view < getMainViewsCount(); ++view) {
+  for (unsigned view = 0; view < MAX_CUSTOM_SCREENS; ++view) {
     if (isAppMode(view)) return true;
   }
   return false;
