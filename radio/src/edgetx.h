@@ -593,7 +593,7 @@ constexpr uint8_t OPENTX_START_NO_CHECKS = 0x04;
 #if defined(STATUS_LED_COLORS)
   #define LED_ERROR_BEGIN()            statusLedSetPhase(STATUS_LED_PHASE_ERROR)
   #define LED_ERROR_END()              statusLedSetPhase(STATUS_LED_PHASE_READY)
-#elif STATUS_LEDS
+#elif defined(STATUS_LEDS)
   // a single colour: lit on error only
   #define LED_ERROR_BEGIN()            ledRed()
   #define LED_ERROR_END()              ledOff()
