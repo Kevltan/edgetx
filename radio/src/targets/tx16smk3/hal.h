@@ -96,7 +96,9 @@ USART6: INTMODULE_USART
 #define UCHARGER_EN_GPIO            GPIO_PIN(GPIOB, 12)
 
 // Power-button RGB status LED
+#ifndef STATUS_LEDS
 #define STATUS_LEDS
+#endif
 #define GPIO_LED_GPIO_ON                  gpio_set
 #define GPIO_LED_GPIO_OFF                 gpio_clear
 #define LED_RED_GPIO                      GPIO_PIN(GPIOI, 8)   // PI.08
