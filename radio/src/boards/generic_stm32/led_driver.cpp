@@ -251,6 +251,9 @@ __weak void ledSetWarning(bool active)
     _led_pwm_start();
   } else if (!active && _led_warning_active) {
     _led_pwm_stop();
+    // Turn off the amber channels before restoring the normal colour.
+    // Otherwise the red amber channel can remain lit and contaminate blue/green.
+    _led_pins_off();
     _led_warning_active = false;
     for (unsigned i = 0; i < 4; ++i) _led_gpio[i] = _led_saved_gpio[i];
     _led_bright = _led_saved_bright;
