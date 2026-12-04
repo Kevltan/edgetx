@@ -41,6 +41,7 @@
 #include "timer_setup.h"
 #include "toggleswitch.h"
 #include "trainer_setup.h"
+#include "view_main.h"
 
 #if defined(FUNCTION_SWITCHES)
 #include "function_switches.h"
@@ -449,6 +450,37 @@ const static SetupLineDef setupLines[] = {
   {nullptr, nullptr},
 };
 
+#if defined(RADIO_TX15) || defined(RADIO_TX16SMK3)
+static SetupLineDef widgetOptionsSetupLines[] = {
+  {
+    STR_DEF(STR_WIDGET_MODE_AT_STARTUP),
+    [](Window* parent, coord_t x, coord_t y) {
+      auto btn = new TextButton(parent, {x, y, 0, 0}, g_model.widgetModeAtStartup ? "Focus" : "Normal");
+      btn->setCheckHandler([=]() { btn->check(g_model.widgetModeAtStartup); });
+      btn->setPressHandler([=]() {
+        Menu* menu = new Menu();
+        menu->setTitle("Widget Startup Mode");
+        menu->addLine("Normal", [=]() {
+          g_model.widgetModeAtStartup = 0;
+          SET_DIRTY();
+          btn->setText("Normal");
+          btn->check(false);
+        }, [=]() { return !g_model.widgetModeAtStartup; });
+        const bool appModeAvailable = ViewMain::instance()->hasAppModeScreen();
+        menu->addLine("Focus", [=]() {
+          g_model.widgetModeAtStartup = 1;
+          SET_DIRTY();
+          btn->setText("Focus");
+          btn->check(true);
+        }, [=]() { return g_model.widgetModeAtStartup; }, appModeAvailable);
+        menu->select(g_model.widgetModeAtStartup ? 1 : 0);
+        return 0;
+      });
+    }
+  },
+};
+#endif
+
 const static PageButtonDef modelSetupButtons[] = {
   // Modules
   {STR_DEF(STR_INTERNALRF), []() { new ModulePage(INTERNAL_MODULE); }, []() { return g_model.moduleData[INTERNAL_MODULE].type > 0; }},
@@ -470,6 +502,9 @@ const static PageButtonDef modelSetupButtons[] = {
   {STR_DEF(STR_FUNCTION_SWITCHES), []() { new ModelFunctionSwitches(); }},
 #endif
   {STR_DEF(STR_MENU_OTHER), []() { new SubPage(ICON_MODEL_SETUP, STR_MAIN_MODEL_SETTINGS, STR_MENU_OTHER, otherPageSetupLines); }},
+#if defined(RADIO_TX15) || defined(RADIO_TX16SMK3)
+  {STR_DEF(STR_OPTIONS), []() { new SubPage(ICON_MODEL_SETUP, STR_MAIN_MODEL_SETTINGS, STR_OPTIONS, widgetOptionsSetupLines); }},
+#endif
 #if defined(HELI)
   {STR_DEF(STR_MENUHELISETUP), []() { return new ModelHeliPage(); }, nullptr, modelHeliEnabled},
 #endif
