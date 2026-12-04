@@ -1004,8 +1004,15 @@ static const struct YamlNode struct_ModelData[] = {
   YAML_ENUM("jitterFilter", 2, enum_ModelOverridableEnable, NULL),
   YAML_UNSIGNED( "thrTrimSw", 3 ),
   YAML_ENUM("usbMode", 3, enum_ModelUsbMode, NULL),
+#if defined(RADIO_TX15) || defined(RADIO_TX16SMK3)
+  YAML_UNSIGNED( "idleTrimStepMode", 2 ),
+#else
   YAML_PADDING( 2 ),
+#endif
   YAML_SIGNED( "customThrottleWarningPosition", 8 ),
+#if defined(RADIO_TX15) || defined(RADIO_TX16SMK3)
+  YAML_UNSIGNED( "idleTrimCustomStep", 16 ),
+#endif
   YAML_UNSIGNED( "beepANACenter", 16 ),
   YAML_ARRAY("mixData", 168, 64, struct_MixData, NULL),
   YAML_ARRAY("limitData", 104, 32, struct_LimitData, NULL),
