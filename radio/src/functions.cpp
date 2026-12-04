@@ -420,12 +420,7 @@ void evalFunctions(CustomFunctionData * functions, CustomFunctionsContext & func
             break;
 #endif
 
-#if !defined(KEYS_LOCK_KEY1) || !defined(KEYS_LOCK_KEY2)
-          // Legacy 2.12.x used this function ID for the Orange LED.
-          // On radios without the No Keys feature, keep old models working.
-          case FUNC_DISABLE_KEYS:
-#endif
-          case FUNC_AMBER_LED:
+case FUNC_AMBER_LED:
             newActiveFunctions |= (1u << FUNCTION_AMBER_LED);
             break;
 
