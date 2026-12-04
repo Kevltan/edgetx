@@ -176,6 +176,15 @@ static void _led_apply()
 
 static void _led_on(gpio_t pin, gpio_t pin2)
 {
+#if defined(POWER_LED_AMBER_WARNING)
+  // Keep the normal status colour up to date underneath the amber override.
+  if (_led_warning_active) {
+    for (auto& savedPin : _led_saved_gpio) savedPin = 0;
+    _led_saved_gpio[0] = pin;
+    _led_saved_gpio[1] = pin2;
+    return;
+  }
+#endif
   ledOff();
   _led_gpio[0] = pin;
   _led_gpio[1] = pin2;
@@ -336,7 +345,10 @@ __weak bool fsLedState(uint8_t index)
 __weak void ledOff()
 {
 #if defined(STATUS_LED_PWM) && defined(POWER_LED_AMBER_WARNING)
-  if (_led_warning_active) return;
+  if (_led_warning_active) {
+    for (auto& pin : _led_saved_gpio) pin = 0;
+    return;
+  }
 #endif
 #if defined(STATUS_LED_PWM)
   _led_pwm_stop();
@@ -358,9 +370,6 @@ __weak void ledOff()
 
 __weak void ledRed()
 {
-#if defined(STATUS_LED_PWM) && defined(POWER_LED_AMBER_WARNING)
-  if (_led_warning_active) return;
-#endif
 #if defined(STATUS_LED_PWM)
   _led_on(_LED_PWM_RED, _LED_PWM_RED2);
 #else
@@ -376,9 +385,6 @@ __weak void ledRed()
 
 __weak void ledGreen()
 {
-#if defined(STATUS_LED_PWM) && defined(POWER_LED_AMBER_WARNING)
-  if (_led_warning_active) return;
-#endif
 #if defined(STATUS_LED_PWM)
   _led_on(_LED_PWM_GREEN, 0);
 #else
@@ -391,9 +397,6 @@ __weak void ledGreen()
 
 __weak void ledBlue()
 {
-#if defined(STATUS_LED_PWM) && defined(POWER_LED_AMBER_WARNING)
-  if (_led_warning_active) return;
-#endif
 #if defined(STATUS_LED_PWM)
   _led_on(_LED_PWM_BLUE, 0);
 #else
