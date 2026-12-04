@@ -1048,6 +1048,7 @@ Node convert<ModelData>::encode(const ModelData& rhs)
   node["thrTrim"] = (int)rhs.thrTrim;
   node["idleTrimStepMode"] = rhs.idleTrimStepMode;
   node["idleTrimCustomStep"] = rhs.idleTrimCustomStep;
+  node["widgetModeAtStartup"] = rhs.widgetModeAtStartup;
   node["trimInc"] = rhs.trimInc;
   node["displayTrims"] = rhs.trimsDisplay;
   node["ignoreSensorIds"] = (int)rhs.frsky.ignoreSensorIds;
@@ -1378,6 +1379,7 @@ bool convert<ModelData>::decode(const Node& node, ModelData& rhs)
   node["thrTrim"] >> rhs.thrTrim;
   node["idleTrimStepMode"] >> rhs.idleTrimStepMode;
   node["idleTrimCustomStep"] >> rhs.idleTrimCustomStep;
+  node["widgetModeAtStartup"] >> rhs.widgetModeAtStartup;
   node["trimInc"] >> rhs.trimInc;
   node["displayTrims"] >> rhs.trimsDisplay;
   node["ignoreSensorIds"] >> rhs.frsky.ignoreSensorIds;
