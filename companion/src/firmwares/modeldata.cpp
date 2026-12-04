@@ -68,6 +68,7 @@ void ModelData::copy(const ModelData & src)
   customThrottleWarningPosition = src.customThrottleWarningPosition;
   idleTrimStepMode = src.idleTrimStepMode;
   idleTrimCustomStep = src.idleTrimCustomStep;
+  widgetModeAtStartup = src.widgetModeAtStartup;
   jitterFilter = src.jitterFilter;
   usbMode = src.usbMode;
   beepANACenter = src.beepANACenter;
@@ -255,6 +256,7 @@ void ModelData::clear()
   customThrottleWarningPosition = 0;
   idleTrimStepMode = 0;
   idleTrimCustomStep = 4;
+  widgetModeAtStartup = 0;
   jitterFilter = 0;
   usbMode = 0;
   beepANACenter = 0;
