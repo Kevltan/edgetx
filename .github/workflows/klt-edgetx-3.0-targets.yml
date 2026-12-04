@@ -1,0 +1,83 @@
+name: KLT EdgeTX 3.0 targeted builds
+
+on:
+  push:
+    branches:
+      - integration/edgetx-3.0.0-rc1
+    paths:
+      - '.github/workflows/klt-edgetx-3.0-targets.yml'
+      - 'cmake/**'
+      - 'radio/**'
+      - 'tools/build-gh.sh'
+      - '.gitmodules'
+      - 'CMakeLists.txt'
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Test ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - tx15
+          - tx16s
+          - tx16smk3
+    container:
+      image: ghcr.io/edgetx/edgetx-dev:latest
+      volumes:
+        - ${{ github.workspace }}:/src
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - name: Fetch build dependencies
+        uses: ./.github/actions/fetch_deps
+      - name: Run commit tests
+        env:
+          FLAVOR: ${{ matrix.target }}
+          CMAKE_BUILD_PARALLEL_LEVEL: 4
+        run: ./tools/commit-tests.sh
+
+  build:
+    name: Build ${{ matrix.target }}
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - tx15
+          - tx16s
+          - tx16smk3
+    container:
+      image: ghcr.io/edgetx/edgetx-dev:latest
+      volumes:
+        - ${{ github.workspace }}:/src
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - name: Fetch build dependencies
+        uses: ./.github/actions/fetch_deps
+      - name: Build firmware
+        env:
+          FLAVOR: ${{ matrix.target }}
+          CMAKE_BUILD_PARALLEL_LEVEL: 4
+        run: ./tools/build-gh.sh
+      - name: Upload firmware
+        uses: actions/upload-artifact@v7
+        with:
+          name: edgetx-3.0.0-rc1-${{ matrix.target }}
+          path: |
+            fw.json
+            LICENSE
+            *.bin
+            *.uf2
+          retention-days: 15
+          if-no-files-found: error
