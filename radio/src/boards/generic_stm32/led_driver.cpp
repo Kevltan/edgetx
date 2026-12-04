@@ -212,7 +212,11 @@ void ledSetBrightness(uint8_t bright)
   _led_level = level;
   _led_bright = bright;
 #if defined(POWER_LED_AMBER_WARNING)
-  if (_led_warning_active) return;
+  if (_led_warning_active) {
+    _led_saved_bright = bright;
+    _led_saved_level = level;
+    return;
+  }
 #endif
   _led_apply();
 }
@@ -227,6 +231,7 @@ __weak void ledSetWarning(bool active)
     _led_saved_bright = _led_bright;
     _led_saved_level = _led_level;
     _led_pwm_stop();
+    _led_pins_off();
     _led_warning_active = true;
     _led_gpio[0] = _LED_PWM_RED;
     _led_gpio[1] = _LED_PWM_GREEN;
