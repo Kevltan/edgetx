@@ -43,12 +43,12 @@
 
 // radios sharing a yaml map must agree on the settings: the H7RS dev kit has
 // no status LED but uses the X10 map
-#if STATUS_LEDS || defined(RADIO_H7RS)
+#if defined(STATUS_LEDS) || defined(RADIO_H7RS)
   #define STATUS_LED_SETTINGS
 #endif
 
 // choosing a colour per phase needs at least two to choose from
-#if STATUS_LEDS && \
+#if defined(STATUS_LEDS) && \
     (STATUS_LED_HAS_RED + STATUS_LED_HAS_GREEN + STATUS_LED_HAS_BLUE) >= 2
   #define STATUS_LED_COLORS
 #endif
