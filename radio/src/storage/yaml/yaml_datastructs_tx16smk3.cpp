@@ -1004,6 +1004,11 @@ static const struct YamlNode struct_ModelData[] = {
   YAML_ENUM("potsWarnMode", 2, enum_PotsWarnMode, NULL),
   YAML_ENUM("jitterFilter", 2, enum_ModelOverridableEnable, NULL),
   YAML_UNSIGNED( "thrTrimSw", 3 ),
+#if defined(RADIO_TX15) || defined(RADIO_TX16SMK3)
+  YAML_UNSIGNED( "widgetModeAtStartup", 1 ),
+#else
+  YAML_PADDING( 1 ),
+#endif
   YAML_ENUM("usbMode", 3, enum_ModelUsbMode, NULL),
 #if defined(RADIO_TX15) || defined(RADIO_TX16SMK3)
   YAML_UNSIGNED( "idleTrimStepMode", 2 ),
