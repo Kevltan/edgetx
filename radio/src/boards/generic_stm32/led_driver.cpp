@@ -195,7 +195,8 @@ static void _led_on_all()
 // all status LEDs, until the radio signals it is ready
 __weak void ledBoot()
 {
-  _led_on_all();
+  // Show the original solid blue power LED during startup.
+  _led_on(_LED_PWM_BLUE, 0);
 }
 
 void ledSetBrightness(uint8_t bright)
