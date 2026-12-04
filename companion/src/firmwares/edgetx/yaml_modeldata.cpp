@@ -1046,6 +1046,8 @@ Node convert<ModelData>::encode(const ModelData& rhs)
 
   node["noGlobalFunctions"] = (int)rhs.noGlobalFunctions;
   node["thrTrim"] = (int)rhs.thrTrim;
+  node["idleTrimStepMode"] = rhs.idleTrimStepMode;
+  node["idleTrimCustomStep"] = rhs.idleTrimCustomStep;
   node["trimInc"] = rhs.trimInc;
   node["displayTrims"] = rhs.trimsDisplay;
   node["ignoreSensorIds"] = (int)rhs.frsky.ignoreSensorIds;
@@ -1374,6 +1376,8 @@ bool convert<ModelData>::decode(const Node& node, ModelData& rhs)
 
   node["noGlobalFunctions"] >> rhs.noGlobalFunctions;
   node["thrTrim"] >> rhs.thrTrim;
+  node["idleTrimStepMode"] >> rhs.idleTrimStepMode;
+  node["idleTrimCustomStep"] >> rhs.idleTrimCustomStep;
   node["trimInc"] >> rhs.trimInc;
   node["displayTrims"] >> rhs.trimsDisplay;
   node["ignoreSensorIds"] >> rhs.frsky.ignoreSensorIds;
