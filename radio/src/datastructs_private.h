@@ -883,8 +883,6 @@ PACK(struct ModelData {
   uint8_t   thrTrimSw:3;
 #if defined(RADIO_TX15) || defined(RADIO_TX16SMK3)
   uint8_t widgetModeAtStartup:1;
-#else
-  uint8_t spareWidgetModeAtStartup:1 SKIP;
 #endif
   NOBACKUP(uint8_t usbMode:3 ENUM(ModelUsbMode));
 #if defined(RADIO_TX15) || defined(RADIO_TX16SMK3)
