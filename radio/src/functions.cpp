@@ -420,6 +420,10 @@ void evalFunctions(CustomFunctionData * functions, CustomFunctionsContext & func
             break;
 #endif
 
+          case FUNC_AMBER_LED:
+            newActiveFunctions |= (1u << FUNCTION_AMBER_LED);
+            break;
+
 #if defined(PXX2)
           case FUNC_RACING_MODE:
             if (isRacingModeEnabled()) {
@@ -706,6 +710,8 @@ const char* funcGetLabel(uint8_t func)
 #endif
   case FUNC_RGB_LED:
     return STR_SF_RGBLEDS;
+  case FUNC_AMBER_LED:
+    return "Orange LED";
 #if defined(VIDEO_SWITCH)
   case FUNC_LCD_TO_VIDEO:
     return STR_SF_LCD_TO_VIDEO;
