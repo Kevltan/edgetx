@@ -1012,6 +1012,7 @@ static const struct YamlNode struct_ModelData[] = {
   YAML_ENUM("usbMode", 3, enum_ModelUsbMode, NULL),
 #if defined(RADIO_TX15) || defined(RADIO_TX16SMK3)
   YAML_UNSIGNED( "idleTrimStepMode", 2 ),
+  YAML_PADDING( 7 ),
 #else
   YAML_PADDING( 2 ),
 #endif
