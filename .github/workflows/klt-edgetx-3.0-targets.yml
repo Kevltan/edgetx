@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - integration/edgetx-3.0.0-rc1
+      - fix/amber-led-legacy-compat
     paths:
       - '.github/workflows/klt-edgetx-3.0-targets.yml'
       - 'cmake/**'
