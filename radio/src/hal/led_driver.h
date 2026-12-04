@@ -62,5 +62,8 @@
 // Applies to whichever status LED is lit. Never switches it off: 0 is the
 // dimmest step, only ledOff() goes dark.
 void ledSetBrightness(uint8_t bright);
+#if defined(POWER_LED_AMBER_WARNING)
+void ledSetWarning(bool active);
+#endif
 
 #endif
