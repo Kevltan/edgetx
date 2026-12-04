@@ -160,6 +160,8 @@ class ModelData {
     bool      disableThrottleWarning;
     bool      enableCustomThrottleWarning;
     int       customThrottleWarningPosition;
+    unsigned int idleTrimStepMode;
+    unsigned int idleTrimCustomStep;
     unsigned int jitterFilter;       // Added in EdgeTx 2.7 (#870)
     unsigned int usbMode;            // 0 = global, otherwise radio USB mode + 1
 
