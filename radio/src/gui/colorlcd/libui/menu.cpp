@@ -37,10 +37,11 @@ class MenuBody : public TableField
 
    public:
     MenuLine(const std::string& text, std::function<void()> onPress,
-             std::function<bool()> isChecked, lv_obj_t* icon) :
+             std::function<bool()> isChecked, bool enabled, lv_obj_t* icon) :
         text(text),
         onPress(std::move(onPress)),
         isChecked(std::move(isChecked)),
+        enabled(enabled),
         icon(icon)
     {
     }
@@ -57,6 +58,7 @@ class MenuBody : public TableField
     std::string text;
     std::function<void()> onPress;
     std::function<bool()> isChecked;
+    bool enabled;
     lv_obj_t* icon;
   };
 
@@ -128,7 +130,7 @@ class MenuBody : public TableField
 
   void addLine(const MaskBitmap* icon_mask, const std::string& text,
                std::function<void()> onPress, std::function<bool()> isChecked,
-               bool update = true)
+               bool enabled, bool update = true)
   {
     lv_obj_t* canvas = nullptr;
     if (icon_mask) {
@@ -139,7 +141,7 @@ class MenuBody : public TableField
       lv_canvas_set_buffer(canvas, (void*)&icon_mask->data[0], w, h, LV_IMG_CF_ALPHA_4BIT);
     }
 
-    auto l = new MenuLine(text, onPress, isChecked, canvas);
+    auto l = new MenuLine(text, onPress, isChecked, enabled, canvas);
     lines.push_back(l);
 
     if (update) {
@@ -180,6 +182,7 @@ class MenuBody : public TableField
   {
     Menu* menu = getParentMenu();
     if (row < lines.size()) {
+      if (!lines[row]->enabled) return;
       if (menu->isMultiple()) {
         if (selectedIndex == (int)row)
           lines[row]->onPress();
@@ -245,6 +248,9 @@ class MenuBody : public TableField
       lv_draw_label(dsc->draw_ctx, dsc->label_dsc, &coords, LV_SYMBOL_OK,
                     nullptr);
     }
+
+    if (!lines[row]->enabled)
+      dsc->label_dsc->opa = LV_OPA_40;
   }
 
   void onSelected(uint16_t row, uint16_t col) override { selectedIndex = row; }
@@ -324,9 +330,9 @@ class MenuWindowContent : public NavWindow
 
   void addLine(const MaskBitmap* icon_mask, const std::string& text,
                std::function<void()> onPress, std::function<bool()> isChecked,
-               bool update = true)
+               bool enabled, bool update = true)
   {
-    body->addLine(icon_mask, text, onPress, isChecked, update);
+    body->addLine(icon_mask, text, onPress, isChecked, enabled, update);
   }
 
 #if defined(HARDWARE_KEYS)
@@ -387,22 +393,22 @@ void Menu::setTitle(std::string text)
 
 void Menu::addLine(const MaskBitmap* icon_mask, const std::string& text,
                    std::function<void()> onPress,
-                   std::function<bool()> isChecked)
+                   std::function<bool()> isChecked, bool enabled)
 {
-  content->addLine(icon_mask, text, std::move(onPress), std::move(isChecked));
+  content->addLine(icon_mask, text, std::move(onPress), std::move(isChecked), enabled);
   updatePosition();
 }
 
 void Menu::addLine(const std::string &text, std::function<void()> onPress,
-                  std::function<bool()> isChecked)
+                  std::function<bool()> isChecked, bool enabled)
 {
-  addLine(nullptr, text, onPress, isChecked);
+  addLine(nullptr, text, onPress, isChecked, enabled);
 }
 
 void Menu::addLineBuffered(const std::string &text, std::function<void()> onPress,
                            std::function<bool()> isChecked)
 {
-  content->addLine(nullptr, text, std::move(onPress), std::move(isChecked), false);
+  content->addLine(nullptr, text, std::move(onPress), std::move(isChecked), true, false);
 }
 
 void Menu::updateLines()
