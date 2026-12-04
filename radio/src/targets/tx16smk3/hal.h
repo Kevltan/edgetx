@@ -95,6 +95,16 @@ USART6: INTMODULE_USART
 #define UCHARGER_GPIO               GPIO_PIN(GPIOD, 11)
 #define UCHARGER_EN_GPIO            GPIO_PIN(GPIOB, 12)
 
+// Power-button RGB status LED
+#define STATUS_LEDS
+#define GPIO_LED_GPIO_ON                  gpio_set
+#define GPIO_LED_GPIO_OFF                 gpio_clear
+#define LED_RED_GPIO                      GPIO_PIN(GPIOI, 8)   // PI.08
+#define LED_GREEN_GPIO                    GPIO_PIN(GPIOI, 11)  // PI.11
+#define LED_BLUE_GPIO                     GPIO_PIN(GPIOI, 10)  // PI.10
+#define POWER_LED_AMBER_WARNING
+
+
 // TODO! Check IOLL1 to PI.01 connectivity!
 
 // Telemetry
