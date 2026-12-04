@@ -203,6 +203,8 @@ class MenuBody : public TableField
                    lv_obj_draw_part_dsc_t* dsc) override
   {
     if (row >= lines.size()) return;
+    if (!lines[row]->enabled)
+      dsc->label_dsc->opa = LV_OPA_40;
 
     lv_canvas_t* icon = (lv_canvas_t*)lines[row]->getIcon();
     if (!icon) return;
@@ -249,8 +251,6 @@ class MenuBody : public TableField
                     nullptr);
     }
 
-    if (!lines[row]->enabled)
-      dsc->label_dsc->opa = LV_OPA_40;
   }
 
   void onSelected(uint16_t row, uint16_t col) override { selectedIndex = row; }
