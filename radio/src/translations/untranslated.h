@@ -77,6 +77,6 @@ constexpr int g_use_plural2 = USE_PLURAL2;
 #define CHAR_LS         "\302\225"
 #define CHAR_CURVE      "\302\226"
 
-#define STR_WIDGET_MODE_AT_STARTUP "Widget Mode at Startup"
+#define TR_WIDGET_MODE_AT_STARTUP "Widget Focus (App Mode only)"
 
 // ACCESS STUFF
