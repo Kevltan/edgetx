@@ -43,10 +43,11 @@ class Menu : public ModalWindow
 
   void addLine(const MaskBitmap *icon_mask, const std::string &text,
                std::function<void()> onPress,
-               std::function<bool()> isChecked = nullptr);
+               std::function<bool()> isChecked = nullptr,
+               bool enabled = true);
 
   void addLine(const std::string &text, std::function<void()> onPress,
-               std::function<bool()> isChecked = nullptr);
+               std::function<bool()> isChecked = nullptr, bool enabled = true);
 
   void addLineBuffered(const std::string &text, std::function<void()> onPress,
                        std::function<bool()> isChecked = nullptr);
