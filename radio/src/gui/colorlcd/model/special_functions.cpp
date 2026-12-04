@@ -676,15 +676,6 @@ class FunctionEditPage : public Page
     switchChoice->setAvailableHandler(
         [=](int value) { return isSwitchAvailable(value); });
 
-#if !defined(KEYS_LOCK_KEY1) || !defined(KEYS_LOCK_KEY2)
-    // In 2.12.x this ID represented Orange LED. 3.0 added FUNC_DISABLE_KEYS
-    // at the same position, but this radio does not support that function.
-    if (CFN_SWITCH(cfn) && CFN_FUNC(cfn) == FUNC_DISABLE_KEYS) {
-      CFN_FUNC(cfn) = FUNC_AMBER_LED;
-      SET_DIRTY();
-    }
-#endif
-
     // Patch function in case not available
     if (!isAssignableFunctionAvailable(CFN_FUNC(cfn))) {
       auto func = 0;
