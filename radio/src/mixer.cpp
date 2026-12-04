@@ -33,6 +33,7 @@
 #include "hal/trainer_driver.h"
 #include "hal/switch_driver.h"
 #include "hal/audio_driver.h"
+#include "hal/led_driver.h"
 
 #if defined(LUMINOSITY_SENSOR)
 #include "luminosity_sensor.h"
@@ -1284,6 +1285,9 @@ void evalMixes(uint8_t tick10ms)
     } else {
       modelFunctionsContext.reset();
     }
+#if defined(POWER_LED_AMBER_WARNING) && !defined(SIMU)
+    ledSetWarning(isFunctionActive(FUNCTION_AMBER_LED));
+#endif
 #if defined(OVERRIDE_CHANNEL_FUNCTION)
     if (!radioGFEnabled() && !modelSFEnabled()) {
       for (uint8_t i = 0; i < MAX_OUTPUT_CHANNELS; i++) {
