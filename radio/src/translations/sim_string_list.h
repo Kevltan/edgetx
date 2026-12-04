@@ -161,6 +161,7 @@
 #define STR_USE_THEME_COLOR currentLangStrings->STR_USE_THEME_COLOR
 #define STR_WIDGET_GAUGE currentLangStrings->STR_WIDGET_GAUGE
 #define STR_WIDGET_MODELBMP currentLangStrings->STR_WIDGET_MODELBMP
+#define STR_WIDGET_MODE_AT_STARTUP currentLangStrings->STR_WIDGET_MODE_AT_STARTUP
 #define STR_WIDGET_OUTPUTS currentLangStrings->STR_WIDGET_OUTPUTS
 #define STR_WIDGET_SIZE currentLangStrings->STR_WIDGET_SIZE
 #define STR_WIDGET_TEXT currentLangStrings->STR_WIDGET_TEXT
