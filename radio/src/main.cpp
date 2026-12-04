@@ -602,6 +602,25 @@ void perMain()
 
 #if defined(COLORLCD)
   MainWindow::instance()->run();
+#if defined(RADIO_TX15) || defined(RADIO_TX16SMK3)
+  // Apply the model's startup widget preference only after the main view is active.
+  static char lastModelFilename[sizeof(g_eeGeneral.currModelFilename)] = {};
+  static bool modelSeen = false;
+  static bool widgetSelectPending = false;
+  auto viewMain = ViewMain::instance();
+  if (Layer::back() == viewMain) {
+    if (!modelSeen || memcmp(lastModelFilename, g_eeGeneral.currModelFilename,
+                             sizeof(lastModelFilename)) != 0) {
+      memcpy(lastModelFilename, g_eeGeneral.currModelFilename, sizeof(lastModelFilename));
+      modelSeen = true;
+      widgetSelectPending = g_model.widgetModeAtStartup;
+    }
+    if (widgetSelectPending && viewMain->isAppMode() && !isEvent()) {
+      pushEvent(EVT_KEY_LONG(KEY_ENTER));
+      widgetSelectPending = false;
+    }
+  }
+#endif
 #endif
 
 #if defined(RTC_BACKUP_RAM)
