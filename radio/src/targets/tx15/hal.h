@@ -90,7 +90,9 @@ SAI1_Block_A: PDM_CLOCK (1 MHz bit-clock output on SAI1_CK1 / PE5, !FLYSKY_GIMBA
 #define UCHARGER_EN_GPIO            GPIO_PIN(GPIOB, 12)
 
 // Power-button RGB status LED
+#ifndef STATUS_LEDS
 #define STATUS_LEDS
+#endif
 #define GPIO_LED_GPIO_ON                  gpio_set
 #define GPIO_LED_GPIO_OFF                 gpio_clear
 #define LED_RED_GPIO                      GPIO_PIN(GPIOI, 8)   // PI.08
