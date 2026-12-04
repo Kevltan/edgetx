@@ -608,7 +608,7 @@ void perMain()
   static bool modelSeen = false;
   static bool widgetSelectPending = false;
   auto viewMain = ViewMain::instance();
-  if (Layer::back() == viewMain) {
+  if (viewMain) {
     if (!modelSeen || memcmp(lastModelFilename, g_eeGeneral.currModelFilename,
                              sizeof(lastModelFilename)) != 0) {
       memcpy(lastModelFilename, g_eeGeneral.currModelFilename, sizeof(lastModelFilename));
