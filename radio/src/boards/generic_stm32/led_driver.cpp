@@ -81,6 +81,13 @@ static uint8_t _led_bright = STATUS_LED_BRIGHT_MAX;
 static uint8_t _led_level = LED_PWM_LEVELS;  // ON steps per period
 static uint8_t _led_tick = 0;
 static bool _led_pwm_running = false;
+#if defined(POWER_LED_AMBER_WARNING)
+static bool _led_warning_active = false;
+static gpio_t _led_saved_gpio[4] = {0, 0, 0, 0};
+static uint8_t _led_saved_bright = STATUS_LED_BRIGHT_MAX;
+static uint8_t _led_saved_level = LED_PWM_LEVELS;
+constexpr uint8_t POWER_LED_AMBER_GREEN_LEVEL = 6; // ~19% green duty for warm amber
+#endif
 
 static void _led_pins_on()
 {
@@ -135,6 +142,12 @@ extern "C" void STATUS_LED_PWM_TIMER_IRQHandler(void)
   if (++_led_tick >= LED_PWM_LEVELS) {
     _led_tick = 0;
     _led_pins_on();
+#if defined(POWER_LED_AMBER_WARNING)
+  } else if (_led_warning_active) {
+    GPIO_LED_GPIO_ON(_LED_PWM_RED); // red remains fully on
+    if (_led_tick >= POWER_LED_AMBER_GREEN_LEVEL)
+      GPIO_LED_GPIO_OFF(_LED_PWM_GREEN);
+#endif
   } else if (_led_tick >= _led_level) {
     _led_pins_off();
   }
@@ -142,6 +155,12 @@ extern "C" void STATUS_LED_PWM_TIMER_IRQHandler(void)
 
 static void _led_apply()
 {
+#if defined(POWER_LED_AMBER_WARNING)
+  if (_led_warning_active) {
+    if (!_led_pwm_running) _led_pwm_start();
+    return;
+  }
+#endif
   if (!_led_gpio[0] && !_led_gpio[1] && !_led_gpio[2] && !_led_gpio[3]) {
     _led_pwm_stop();
     return;
@@ -192,8 +211,39 @@ void ledSetBrightness(uint8_t bright)
 
   _led_level = level;
   _led_bright = bright;
+#if defined(POWER_LED_AMBER_WARNING)
+  if (_led_warning_active) return;
+#endif
   _led_apply();
 }
+
+#if defined(POWER_LED_AMBER_WARNING)
+// Override the normal status colour while the Orange LED special function is
+// active, then restore the exact colour and brightness that were in use.
+__weak void ledSetWarning(bool active)
+{
+  if (active && !_led_warning_active) {
+    for (unsigned i = 0; i < 4; ++i) _led_saved_gpio[i] = _led_gpio[i];
+    _led_saved_bright = _led_bright;
+    _led_saved_level = _led_level;
+    _led_pwm_stop();
+    _led_warning_active = true;
+    _led_gpio[0] = _LED_PWM_RED;
+    _led_gpio[1] = _LED_PWM_GREEN;
+    _led_gpio[2] = 0;
+    _led_gpio[3] = 0;
+    _led_tick = 0;
+    _led_pwm_start();
+  } else if (!active && _led_warning_active) {
+    _led_pwm_stop();
+    _led_warning_active = false;
+    for (unsigned i = 0; i < 4; ++i) _led_gpio[i] = _led_saved_gpio[i];
+    _led_bright = _led_saved_bright;
+    _led_level = _led_saved_level;
+    _led_apply();
+  }
+}
+#endif
 
 #endif  // STATUS_LED_PWM
 
@@ -279,6 +329,9 @@ __weak bool fsLedState(uint8_t index)
 
 __weak void ledOff()
 {
+#if defined(STATUS_LED_PWM) && defined(POWER_LED_AMBER_WARNING)
+  if (_led_warning_active) return;
+#endif
 #if defined(STATUS_LED_PWM)
   _led_pwm_stop();
   for (auto& pin : _led_gpio) pin = 0;
@@ -299,6 +352,9 @@ __weak void ledOff()
 
 __weak void ledRed()
 {
+#if defined(STATUS_LED_PWM) && defined(POWER_LED_AMBER_WARNING)
+  if (_led_warning_active) return;
+#endif
 #if defined(STATUS_LED_PWM)
   _led_on(_LED_PWM_RED, _LED_PWM_RED2);
 #else
@@ -314,6 +370,9 @@ __weak void ledRed()
 
 __weak void ledGreen()
 {
+#if defined(STATUS_LED_PWM) && defined(POWER_LED_AMBER_WARNING)
+  if (_led_warning_active) return;
+#endif
 #if defined(STATUS_LED_PWM)
   _led_on(_LED_PWM_GREEN, 0);
 #else
@@ -326,6 +385,9 @@ __weak void ledGreen()
 
 __weak void ledBlue()
 {
+#if defined(STATUS_LED_PWM) && defined(POWER_LED_AMBER_WARNING)
+  if (_led_warning_active) return;
+#endif
 #if defined(STATUS_LED_PWM)
   _led_on(_LED_PWM_BLUE, 0);
 #else
