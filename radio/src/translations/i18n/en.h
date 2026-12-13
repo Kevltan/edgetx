@@ -1240,7 +1240,7 @@
 #define TR_DISCOVER_SENSORS            "Discover new"
 #define TR_STOP_DISCOVER_SENSORS       "Stop"
 #define TR_DELETE_ALL_SENSORS          "Delete all"
-#define TR_CONFIRMDELETE               "Really " LCDW_128_LINEBREAK "delete all ?"
+#define TR_CONFIRMDELETE               "Are you sure you want to " LCDW_128_LINEBREAK "delete all sensors ?"
 #define TR_SELECT_WIDGET               "Select widget"
 #define TR_WIDGET_FULLSCREEN           "Full screen"
 #define TR_REMOVE_WIDGET               "Remove widget"
