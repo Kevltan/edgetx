@@ -756,15 +756,53 @@ ModelTelemetryPage::ModelTelemetryPage(PageDef& pageDef) :
   tsStyle.init();
 }
 
+ModelTelemetryPage::~ModelTelemetryPage()
+{
+  if (discoveryTimer) {
+    lv_timer_del(discoveryTimer);
+    discoveryTimer = nullptr;
+  }
+}
+
+void ModelTelemetryPage::cleanup()
+{
+  // The page controls are destroyed when another tab is selected.
+  // Keep the discovery timer alive, but never retain pointers to those controls.
+  sensorWindow = nullptr;
+  discover = nullptr;
+  deleteAll = nullptr;
+}
+
+void ModelTelemetryPage::stopDiscovery()
+{
+  if (discoveryTimer) {
+    lv_timer_del(discoveryTimer);
+    discoveryTimer = nullptr;
+  }
+
+  allowNewSensors = false;
+  if (discover) {
+    discover->setText(STR_DISCOVER_SENSORS);
+    discover->check(false);
+  }
+}
+
 void ModelTelemetryPage::checkEvents()
 {
+  // The timeout can expire while this page is active. Refresh the button here,
+  // where its controls are known to belong to the visible page.
+  if (discover && discover->checked() != allowNewSensors) {
+    discover->setText(allowNewSensors ? STR_STOP_DISCOVER_SENSORS
+                                      : STR_DISCOVER_SENSORS);
+    discover->check(allowNewSensors);
+  }
+
   int _lastKnownIndex = availableTelemetryIndex();
 
   if (_lastKnownIndex < 0) {
     if (discover->checked()) {
       buildSensorList(-1);
-      discover->setText(STR_DISCOVER_SENSORS);
-      discover->check(false);
+      stopDiscovery();
       POPUP_WARNING(STR_TELEMETRYFULL);
     }
   } else if (lastKnownIndex != _lastKnownIndex) {
@@ -874,15 +912,33 @@ void ModelTelemetryPage::build(Window* window)
   discover = new TextButton(
       line, rect_t{},
       (allowNewSensors) ? STR_STOP_DISCOVER_SENSORS : STR_DISCOVER_SENSORS);
-  discover->setPressHandler([=]() {
-    allowNewSensors = !allowNewSensors;
+  discover->setPressHandler([=]() -> uint8_t {
     if (allowNewSensors) {
-      discover->setText(STR_STOP_DISCOVER_SENSORS);
-      return 1;
-    } else {
-      discover->setText(STR_DISCOVER_SENSORS);
+      stopDiscovery();
       return 0;
     }
+
+    new ConfirmDialog(
+        STR_DISCOVER_SENSORS,
+        "Are you sure you want to discover new sensors?",
+        [=]() {
+          allowNewSensors = true;
+          discover->setText(STR_STOP_DISCOVER_SENSORS);
+          discover->check(true);
+
+          if (discoveryTimer) lv_timer_del(discoveryTimer);
+          discoveryTimer = lv_timer_create(
+              [](lv_timer_t* timer) {
+                auto page = static_cast<ModelTelemetryPage*>(timer->user_data);
+                page->discoveryTimer = nullptr;
+                // Do not touch LVGL controls here: the user may have left
+                // the Telemetry page while this timer was running.
+                allowNewSensors = false;
+              },
+              5000, this);
+          lv_timer_set_repeat_count(discoveryTimer, 1);
+        });
+    return 0;
   });
   lv_obj_set_grid_cell(discover->getLvObj(), LV_GRID_ALIGN_STRETCH, 0, 1,
                        LV_GRID_ALIGN_CENTER, 0, 1);
