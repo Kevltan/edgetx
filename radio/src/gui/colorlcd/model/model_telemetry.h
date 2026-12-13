@@ -28,7 +28,6 @@ class ModelTelemetryPage : public PageGroupItem
 {
  public:
   ModelTelemetryPage(PageDef& pageDef);
-  ~ModelTelemetryPage() override;
 
   void build(Window* window) override;
   void cleanup() override;
@@ -40,7 +39,6 @@ class ModelTelemetryPage : public PageGroupItem
   Window* sensorWindow = nullptr;
   TextButton* discover = nullptr;
   TextButton* deleteAll = nullptr;
-  lv_timer_t* discoveryTimer = nullptr;
 
   void checkEvents() override;
   void stopDiscovery();
