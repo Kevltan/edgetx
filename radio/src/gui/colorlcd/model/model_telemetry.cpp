@@ -756,23 +756,6 @@ ModelTelemetryPage::ModelTelemetryPage(PageDef& pageDef) :
   tsStyle.init();
 }
 
-void ModelTelemetryPage::cleanup()
-{
-  // The page controls are destroyed when another tab is selected.
-  sensorWindow = nullptr;
-  discover = nullptr;
-  deleteAll = nullptr;
-}
-
-void ModelTelemetryPage::stopDiscovery()
-{
-  allowNewSensors = false;
-  if (discover) {
-    discover->setText(STR_DISCOVER_SENSORS);
-    discover->check(false);
-  }
-}
-
 void ModelTelemetryPage::checkEvents()
 {
   int _lastKnownIndex = availableTelemetryIndex();
@@ -780,7 +763,9 @@ void ModelTelemetryPage::checkEvents()
   if (_lastKnownIndex < 0) {
     if (discover->checked()) {
       buildSensorList(-1);
-      stopDiscovery();
+      allowNewSensors = false;
+      discover->setText(STR_DISCOVER_SENSORS);
+      discover->check(false);
       POPUP_WARNING(STR_TELEMETRYFULL);
     }
   } else if (lastKnownIndex != _lastKnownIndex) {
@@ -892,7 +877,9 @@ void ModelTelemetryPage::build(Window* window)
       (allowNewSensors) ? STR_STOP_DISCOVER_SENSORS : STR_DISCOVER_SENSORS);
   discover->setPressHandler([=]() -> uint8_t {
     if (allowNewSensors) {
-      stopDiscovery();
+      allowNewSensors = false;
+      discover->setText(STR_DISCOVER_SENSORS);
+      discover->check(false);
       return 0;
     }
 
