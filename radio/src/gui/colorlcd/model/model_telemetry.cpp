@@ -766,8 +766,10 @@ ModelTelemetryPage::~ModelTelemetryPage()
 
 void ModelTelemetryPage::cleanup()
 {
+  // Leaving the Telemetry page must stop discovery immediately.
+  stopDiscovery();
+
   // The page controls are destroyed when another tab is selected.
-  // Keep the discovery timer alive, but never retain pointers to those controls.
   sensorWindow = nullptr;
   discover = nullptr;
   deleteAll = nullptr;
