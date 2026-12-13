@@ -30,7 +30,6 @@ class ModelTelemetryPage : public PageGroupItem
   ModelTelemetryPage(PageDef& pageDef);
 
   void build(Window* window) override;
-  void cleanup() override;
 
   static LAYOUT_SIZE_SCALED(NUM_EDIT_W, 100, 65)
 
@@ -41,7 +40,6 @@ class ModelTelemetryPage : public PageGroupItem
   TextButton* deleteAll = nullptr;
 
   void checkEvents() override;
-  void stopDiscovery();
 
   void editSensor(uint8_t index);
   void buildSensorList(int8_t focusSensorIndex = -1);
